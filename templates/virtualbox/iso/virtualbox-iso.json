@@ -1,0 +1,47 @@
+{
+  "variables": {
+    "user_name": "admin",
+    "user_password": "admin"
+  },
+  "builders": [
+    {
+      "type": "virtualbox-iso",
+      "guest_os_type": "RedHat_64",
+      "iso_url": "/wd/CD_DVD/OS/CentOS-8.3.2011-x86_64-dvd1/CentOS-8.3.2011-x86_64-dvd1.iso",
+      "iso_checksum": "none",
+      "ssh_username": "{{ user `user_name` }}",
+      "ssh_password": "{{ user `user_password` }}",
+      "shutdown_command": "echo 'admin' | sudo -S shutdown -P now"
+    }
+  ],
+  "provisioners": [
+    {
+      "type": "file",
+      "source": "./welcome.txt",
+      "destination": "/home/admin/"
+    },
+    {
+      "type": "shell",
+      "inline": ["ls -al /home/admin", "cat /home/admin/welcome.txt"]
+    },
+    {
+      "type": "shell",
+      "scripts": [
+      "install.sh",
+      "post−install.sh"
+      ]
+    },
+    {
+      "type": "shell",
+      "script": "./example.sh"
+    },
+    {
+      "type": "shell-local ",
+      "inline": [
+      "sudo cat /etc/system-release",
+      "echo Hello"
+      ]
+      }
+
+  ]
+}
